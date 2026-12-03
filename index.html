@@ -88,6 +88,22 @@ body{font-family:'Montserrat',sans-serif;color:var(--text);min-height:100vh;
   background:#ffe7a8;box-shadow:0 0 8px #f3c86a;opacity:0;animation:spark 1.1s ease-out forwards}
 @keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}}
 
+
+/* logo: partículas + brilho */
+.face .f-burst .logo{inset:0;transform:none;animation:none;filter:none}
+.f-burst .logo img{opacity:0;transition:opacity .7s ease;animation:glowp 3s ease-in-out infinite}
+.f-burst .logo.on img{opacity:1}
+@keyframes glowp{0%,100%{filter:drop-shadow(0 0 3px rgba(255,214,120,.45)) drop-shadow(0 4px 10px rgba(0,0,0,.5))}50%{filter:drop-shadow(0 0 12px rgba(255,214,120,.95)) drop-shadow(0 4px 10px rgba(0,0,0,.5))}}
+.f-burst .logo::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .7s;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,250,225,.85) 50%,transparent 62%) no-repeat;background-size:300% 100%;
+  -webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;animation:shine 3.2s ease-in-out infinite}
+.f-burst .logo.on::after{opacity:1}
+@keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+.face .f-burst .halo{inset:-16px;opacity:0;animation:none;transition:opacity 1s}
+.f-burst.lit .halo{opacity:.7;animation:breathe 3s ease-in-out infinite}
+.front .f-top,.front .f-name,.front .f-rule,.front .f-role,.front .f-contact,.front .f-burst{opacity:0}
+.pcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;transition:opacity .6s}
+
 /* profile */
 .profile{text-align:center;opacity:0;animation:in .8s ease .5s forwards}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -165,12 +181,9 @@ footer{text-align:center;margin-top:36px;font-size:9px;letter-spacing:.45em;colo
         <div class="f-role" data-t="roleUp">CONSULTORA B2B</div>
         <div class="f-contact">GLAUCIA@INTI.TUR.BR &nbsp;·&nbsp; +55 11 99466 4852</div>
         <div class="burst f-burst" id="burst">
-          <div class="halo"></div><div class="rays"></div>
-          <div class="ring r1"></div><div class="ring r2"></div>
-          <div class="sparks" id="sparks"></div>
-          <div class="logo"><img src="logo.png" alt="Inti Experience"></div>
+          <div class="halo"></div>
+          <div class="logo"><img id="logoImg" src="logo.png" alt="Inti Experience"></div>
         </div>
-      </div>
       <div class="face back">
         <img class="seal b-seal" src="logo.png" alt="">
         <div class="b-word goldtext">INTI EXPERIENCE</div>
@@ -229,17 +242,52 @@ function setLang(l){L=l;document.documentElement.lang=l==="pt"?"pt-BR":"en";
   document.getElementById("cta").href="https://wa.me/5511994664852?text="+encodeURIComponent(T[l].msg);}
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 setLang("pt");
-setTimeout(()=>{const c=document.getElementById("card");c.classList.add("flip");setTimeout(()=>c.classList.remove("flip"),1300);},3400);
+setTimeout(()=>{const c=document.getElementById("card");c.classList.add("flip");setTimeout(()=>c.classList.remove("flip"),1300);},4300);
 
 
-function sparkle(){const b=document.getElementById("sparks");b.innerHTML="";
-  for(let i=0;i<22;i++){const e=document.createElement("i"),a=Math.random()*6.283,d=28+Math.random()*30;
-    e.style.setProperty("--x",Math.cos(a)*d+"px");e.style.setProperty("--y",Math.sin(a)*d+"px");
-    e.style.animationDelay=(Math.random()*.25)+"s";b.appendChild(e);}}
-setTimeout(sparkle,1100);
-document.getElementById("burst").onclick=(ev)=>{ev.stopPropagation();const l=document.querySelector(".burst .logo");
-  document.querySelectorAll(".ring").forEach(r=>{r.style.animation="none";r.offsetWidth;r.style.animation="wave 1.3s ease-out forwards"});
-  l.animate([{transform:"scale(1)"},{transform:"scale(1.15) rotate(12deg)"},{transform:"scale(1)"}],{duration:600,easing:"ease-out"});sparkle();};
+
+
+
+const PARTS=[".f-top",".f-name",".f-rule",".f-role",".f-contact"];
+let logoImg=null;
+function getLogo(cb){if(logoImg)return cb(logoImg);const im=new Image();im.onload=()=>{logoImg=im;cb(im)};im.src="logo.png";}
+function targets(face,im){
+  const W=face.clientWidth,H=face.clientHeight,K=2,c=document.createElement("canvas");c.width=W*K;c.height=H*K;
+  const x=c.getContext("2d");x.scale(K,K);x.textBaseline="alphabetic";
+  PARTS.forEach(sel=>{const el=face.querySelector(sel),st=getComputedStyle(el);
+    if(sel===".f-rule"){x.fillStyle="#e2bd72";x.fillRect(el.offsetLeft,el.offsetTop,el.offsetWidth,Math.max(1.5,el.offsetHeight));return;}
+    x.font=`${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;try{x.letterSpacing=st.letterSpacing}catch(e){}
+    x.fillStyle=st.color.startsWith("rgba(0, 0, 0, 0")?"#e2bd72":st.color;
+    const right=st.textAlign==="right"||st.textAlign==="end";x.textAlign=right?"right":"left";
+    const lines=el.innerText.split("\n"),fs=parseFloat(st.fontSize),lh=parseFloat(st.lineHeight)||fs*1.2;
+    lines.forEach((t,i)=>{const y=el.offsetTop+i*lh+(lh+fs*.7)/2;x.fillText(t,right?el.offsetLeft+el.offsetWidth:el.offsetLeft,y);});
+  });
+  const bu=document.getElementById("burst");x.drawImage(im,bu.offsetLeft,bu.offsetTop,bu.offsetWidth,bu.offsetHeight);
+  const d=x.getImageData(0,0,W*K,H*K).data,pts=[],step=2;
+  for(let y=0;y<H*K;y+=step)for(let X=0;X<W*K;X+=step){const i=(y*W*K+X)*4;if(d[i+3]>110)pts.push({x:X/K,y:y/K,c:`rgb(${d[i]},${d[i+1]},${d[i+2]})`});}
+  return{W,H,pts};}
+function assemble(){
+  const face=document.querySelector(".front"),bu=document.getElementById("burst"),lg=bu.querySelector(".logo");
+  const els=PARTS.map(s=>face.querySelector(s)).concat([bu]);
+  els.forEach(e=>{e.style.transition="none";e.style.opacity=0});lg.classList.remove("on");bu.classList.remove("lit");
+  face.querySelectorAll(".pcv").forEach(e=>e.remove());
+  getLogo(im=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+    const {W,H,pts}=targets(face,im),dpr=Math.min(devicePixelRatio||1,3),cv=document.createElement("canvas");
+    cv.className="pcv";cv.width=W*dpr;cv.height=H*dpr;face.appendChild(cv);const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
+    const P=pts.map(p=>{const a=Math.random()*6.283,r=40+Math.random()*W*.9;
+      return{sx:W/2+Math.cos(a)*r,sy:H/2+Math.sin(a)*r*.7,tx:p.x,ty:p.y,c:p.c,d:(p.x/W)*500+Math.random()*350,s:.5+Math.random()*.7};});
+    const DUR=1200,t0=performance.now();
+    (function f(t){const e=t-t0;ctx.clearRect(0,0,W,H);let done=true;
+      for(const p of P){const k=Math.min(Math.max((e-p.d)/DUR,0),1);if(k<1)done=false;const q=1-Math.pow(1-k,3);
+        ctx.globalAlpha=.15+.85*q;ctx.fillStyle=k<.85?"#ffe7ad":p.c;
+        ctx.fillRect(p.sx+(p.tx-p.sx)*q,p.sy+(p.ty-p.sy)*q,p.s*(1.8-q*.8),p.s*(1.8-q*.8));}
+      if(!done)return requestAnimationFrame(f);
+      els.forEach(el=>{el.style.transition="opacity .6s ease";el.style.opacity=1});
+      lg.classList.add("on");bu.classList.add("lit");cv.style.opacity=0;setTimeout(()=>cv.remove(),700);
+    })(t0);
+  }));}
+setTimeout(assemble,350);
+document.getElementById("burst").onclick=(ev)=>{ev.stopPropagation();assemble();};
 
 const VC=["BEGIN:VCARD","VERSION:3.0","N:Oliveira;Gláucia;;;","FN:Gláucia Oliveira","ORG:Inti Experience","TITLE:Consultora B2B",
 "TEL;TYPE=CELL:+5511994664852","EMAIL:glaucia@inti.tur.br","URL:https://intiexperience.com.br","END:VCARD"].join("\n");
