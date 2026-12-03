@@ -6,10 +6,9 @@
 <title>Gláucia Oliveira · Inti Experience</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gláucia Oliveira · Inti Experience">
-<meta property="og:description" content="Consultora B2B · Toque para ver o cartão e salvar o contato">
 <meta property="og:url" content="https://141118.github.io/cartao-glaucia/">
-<meta property="og:image" content="https://141118.github.io/cartao-glaucia/preview.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://141118.github.io/cartao-glaucia/preview.jpg?v=2">
+<meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="preview.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -86,9 +85,9 @@ function vcard(){
   a.download="Glaucia Oliveira.vcf";a.click();
 }
 function share(){
-  const data={title:"Gláucia Oliveira · Inti Experience",text:"Gláucia Oliveira – Consultora B2B · Inti Experience\n+55 11 99466 4852 · glaucia@inti.tur.br",url:location.href};
+  const data={url:location.href};
   if(navigator.share){navigator.share(data).catch(()=>{});}
-  else{try{navigator.clipboard.writeText(data.text+"\n"+data.url);alert("Contato copiado!");}catch(e){}}
+  else{try{navigator.clipboard.writeText(data.url);alert("Contato copiado!");}catch(e){}}
 }
 </script>
 </body>
