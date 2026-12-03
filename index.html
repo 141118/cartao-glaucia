@@ -106,7 +106,7 @@ body{font-family:'Montserrat',sans-serif;color:var(--text);min-height:100vh;
 
 /* profile */
 .profile{text-align:center;position:relative}
-.profile .cta,.profile .g{opacity:0}
+.profile .cta{opacity:0}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .avatar{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;padding:2px;background:var(--gold)}
 .avatar div{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;
@@ -295,11 +295,11 @@ function rrect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,
 function svgImg(svg){return new Promise(res=>{const c=svg.cloneNode(true);c.setAttribute("xmlns","http://www.w3.org/2000/svg");
   const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);
   im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c.outerHTML.replace(/currentColor/g,"#d9b265"));});}
-function flyIn(host,W,H,pts,step,onDone,dur){
+function flyIn(host,W,H,pts,step,onDone,dur,cy){cy=cy==null?H/2:cy;
   const dpr=Math.min(devicePixelRatio||1,3),cv=document.createElement("canvas");cv.className="pcv";
   cv.width=W*dpr;cv.height=H*dpr;host.appendChild(cv);const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
   const P=pts.map(p=>{const a=Math.random()*6.283,r=30+Math.random()*W*.8;
-    return{sx:W/2+Math.cos(a)*r,sy:H/2+Math.sin(a)*r*.8,tx:p.x,ty:p.y,c:p.c,d:(p.x/W)*500+Math.random()*350,s:.6+Math.random()*.7};});
+    return{sx:W/2+Math.cos(a)*r,sy:cy+Math.sin(a)*r*.12,tx:p.x,ty:p.y,c:p.c,d:(p.x/W)*500+Math.random()*350,s:.6+Math.random()*.7};});
   const t0=performance.now();
   (function f(t){const e=t-t0;ctx.clearRect(0,0,W,H);let done=true;
     for(const p of P){const k=Math.min(Math.max((e-p.d)/dur,0),1);if(k<1)done=false;const q=1-Math.pow(1-k,3),z=p.s*step*(1.6-q*.6);
@@ -308,7 +308,7 @@ function flyIn(host,W,H,pts,step,onDone,dur){
     onDone();cv.style.opacity=0;setTimeout(()=>cv.remove(),700);})(t0);}
 async function assembleButtons(){
   const host=document.querySelector(".profile"),cta=host.querySelector(".cta"),gs=[...host.querySelectorAll(".g")],kids=[cta,...gs];
-  kids.forEach(e=>{e.style.transition="none";e.style.opacity=0});gs.forEach(e=>e.style.transform="translateY(8px)");host.querySelectorAll(".pcv").forEach(e=>e.remove());
+  cta.style.transition="none";cta.style.opacity=0;host.querySelectorAll(".pcv").forEach(e=>e.remove());
   if(document.fonts)await document.fonts.ready;
   const hr=host.getBoundingClientRect(),W=host.clientWidth,H=host.clientHeight,K=2,c=document.createElement("canvas");
   c.width=W*K;c.height=H*K;const x=c.getContext("2d");x.scale(K,K);
@@ -320,7 +320,7 @@ async function assembleButtons(){
   x.fillStyle="#241a08";x.textAlign="center";x.textBaseline="middle";x.fillText(cta.textContent.trim(),r.x+r.w/2,r.y+r.h/2+1);
   const d=x.getImageData(0,0,W*K,H*K).data,pts=[],step=3;
   for(let y=0;y<H*K;y+=step)for(let X=0;X<W*K;X+=step){const i=(y*W*K+X)*4;if(d[i+3]>110)pts.push({x:X/K,y:y/K,c:`rgb(${d[i]},${d[i+1]},${d[i+2]})`});}
-  flyIn(host,W,H,pts,step/K,()=>{cta.style.transition="opacity .6s ease";cta.style.opacity=1;gs.forEach(e=>{e.style.transition="opacity .8s ease, transform .8s ease";e.style.transform="none";e.style.opacity=1});},1200);}
+  flyIn(host,W,H,pts,step/K,()=>{cta.style.transition="opacity .6s ease";cta.style.opacity=1;},1200,R(cta).y+R(cta).h/2);}
 setTimeout(assembleButtons,350);
 
 const VC=["BEGIN:VCARD","VERSION:3.0","N:Oliveira;Gláucia;;;","FN:Gláucia Oliveira","ORG:Inti Experience","TITLE:Consultora B2B",
