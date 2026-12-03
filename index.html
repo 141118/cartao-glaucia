@@ -8,10 +8,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gláucia Oliveira · Inti Experience">
 <meta property="og:url" content="https://141118.github.io/cartao-glaucia/">
-<meta property="og:image" content="https://141118.github.io/cartao-glaucia/preview.jpg?v=3">
+<meta property="og:image" content="https://141118.github.io/cartao-glaucia/preview.jpg?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="preview.jpg?v=3">
+<link rel="icon" href="preview.jpg?v=4">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -25,7 +25,7 @@
   .hero::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;top:-180px;left:50%;transform:translateX(-50%);
     background:radial-gradient(circle,rgba(214,162,74,.35),transparent 65%);animation:glow 6s ease-in-out infinite}
   @keyframes glow{50%{opacity:.55;transform:translateX(-50%) scale(1.1)}}
-  .seal{width:84px;height:84px;position:relative;margin:0 auto 18px;animation:spin 40s linear infinite}
+  .seal{width:110px;height:110px;position:relative;margin:0 auto 18px;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
   @keyframes spin{to{transform:rotate(360deg)}}
   h1{font-weight:600;font-size:24px;letter-spacing:2px;position:relative}
   .role{color:var(--gold2);font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-top:8px;position:relative}
@@ -66,18 +66,7 @@
 <body>
 <div class="wrap">
   <section class="hero">
-    <svg class="seal" viewBox="0 0 100 100">
-      <defs><radialGradient id="g" cx="40%" cy="35%"><stop offset="0" stop-color="#f6d27a"/><stop offset=".6" stop-color="#d59a35"/><stop offset="1" stop-color="#a26b1b"/></radialGradient></defs>
-      <circle cx="50" cy="50" r="48" fill="url(#g)"/>
-      <circle cx="50" cy="50" r="40" fill="none" stroke="#7d5212" stroke-width="1.5" opacity=".7"/>
-      <g stroke="#7d5212" stroke-width="2.2" opacity=".75">
-        <line x1="50" y1="14" x2="50" y2="25"/><line x1="50" y1="75" x2="50" y2="86"/>
-        <line x1="14" y1="50" x2="25" y2="50"/><line x1="75" y1="50" x2="86" y2="50"/>
-        <line x1="25" y1="25" x2="32" y2="32"/><line x1="68" y1="68" x2="75" y2="75"/>
-        <line x1="75" y1="25" x2="68" y2="32"/><line x1="25" y1="75" x2="32" y2="68"/>
-      </g>
-      <circle cx="50" cy="50" r="15" fill="none" stroke="#7d5212" stroke-width="2.2" opacity=".75"/>
-    </svg>
+    <img class="seal" src="logo.png" alt="Inti Experience">
     <h1>GLÁUCIA OLIVEIRA</h1>
     <div class="role">Consultora B2B · B2B Consultant</div>
     <div class="company">Inti Experience</div>
