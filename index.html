@@ -299,7 +299,7 @@ function flyIn(host,W,H,pts,step,onDone,dur){
   const dpr=Math.min(devicePixelRatio||1,3),cv=document.createElement("canvas");cv.className="pcv";
   cv.width=W*dpr;cv.height=H*dpr;host.appendChild(cv);const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
   const P=pts.map(p=>{const a=Math.random()*6.283,r=30+Math.random()*W*.8;
-    return{sx:W/2+Math.cos(a)*r,sy:H/2+Math.sin(a)*r*.8,tx:p.x,ty:p.y,c:p.c,d:(p.y/H)*350+(p.x/W)*250+Math.random()*300,s:.6+Math.random()*.7};});
+    return{sx:W/2+Math.cos(a)*r,sy:H/2+Math.sin(a)*r*.8,tx:p.x,ty:p.y,c:p.c,d:(p.x/W)*500+Math.random()*350,s:.6+Math.random()*.7};});
   const t0=performance.now();
   (function f(t){const e=t-t0;ctx.clearRect(0,0,W,H);let done=true;
     for(const p of P){const k=Math.min(Math.max((e-p.d)/dur,0),1);if(k<1)done=false;const q=1-Math.pow(1-k,3),z=p.s*step*(1.6-q*.6);
@@ -308,7 +308,7 @@ function flyIn(host,W,H,pts,step,onDone,dur){
     onDone();cv.style.opacity=0;setTimeout(()=>cv.remove(),700);})(t0);}
 async function assembleButtons(){
   const host=document.querySelector(".profile"),cta=host.querySelector(".cta"),gs=[...host.querySelectorAll(".g")],kids=[cta,...gs];
-  kids.forEach(e=>{e.style.transition="none";e.style.opacity=0});host.querySelectorAll(".pcv").forEach(e=>e.remove());
+  kids.forEach(e=>{e.style.transition="none";e.style.opacity=0});gs.forEach(e=>e.style.transform="translateY(8px)");host.querySelectorAll(".pcv").forEach(e=>e.remove());
   if(document.fonts)await document.fonts.ready;
   const hr=host.getBoundingClientRect(),W=host.clientWidth,H=host.clientHeight,K=2,c=document.createElement("canvas");
   c.width=W*K;c.height=H*K;const x=c.getContext("2d");x.scale(K,K);
@@ -318,14 +318,10 @@ async function assembleButtons(){
   x.fillStyle=g;rrect(x,r.x,r.y,r.w,r.h,14);x.fill();
   let st=getComputedStyle(cta);x.font=`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;try{x.letterSpacing=st.letterSpacing}catch(e){}
   x.fillStyle="#241a08";x.textAlign="center";x.textBaseline="middle";x.fillText(cta.textContent.trim(),r.x+r.w/2,r.y+r.h/2+1);
-  for(const el of gs){const i=el.querySelector("i"),q=R(i);x.strokeStyle="rgba(226,189,114,.75)";x.lineWidth=1.3;rrect(x,q.x+.5,q.y+.5,q.w-1,q.h-1,16);x.stroke();
-    const sv=i.querySelector("svg"),sr=R(sv),im=await svgImg(sv);if(im)x.drawImage(im,sr.x,sr.y,sr.w,sr.h);
-    st=getComputedStyle(el);x.font=`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;try{x.letterSpacing=st.letterSpacing}catch(e){}
-    x.fillStyle="#b9c1c9";x.textBaseline="bottom";x.fillText(el.textContent.trim(),q.x+q.w/2,R(el).y+R(el).h);}
   const d=x.getImageData(0,0,W*K,H*K).data,pts=[],step=3;
   for(let y=0;y<H*K;y+=step)for(let X=0;X<W*K;X+=step){const i=(y*W*K+X)*4;if(d[i+3]>110)pts.push({x:X/K,y:y/K,c:`rgb(${d[i]},${d[i+1]},${d[i+2]})`});}
-  flyIn(host,W,H,pts,step/K,()=>kids.forEach(e=>{e.style.transition="opacity .6s ease";e.style.opacity=1}),1100);}
-setTimeout(assembleButtons,900);
+  flyIn(host,W,H,pts,step/K,()=>{cta.style.transition="opacity .6s ease";cta.style.opacity=1;gs.forEach(e=>{e.style.transition="opacity .8s ease, transform .8s ease";e.style.transform="none";e.style.opacity=1});},1200);}
+setTimeout(assembleButtons,350);
 
 const VC=["BEGIN:VCARD","VERSION:3.0","N:Oliveira;Gláucia;;;","FN:Gláucia Oliveira","ORG:Inti Experience","TITLE:Consultora B2B",
 "TEL;TYPE=CELL:+5511994664852","EMAIL:glaucia@inti.tur.br","URL:https://intiexperience.com.br","END:VCARD"].join("\n");
